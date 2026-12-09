@@ -12,6 +12,9 @@ def emotion_detector(text_to_analyze):
     payload = {"raw_document": {"text": text_to_analyze}}
     response = requests.post(URL, headers=HEADERS, json=payload)
 
+    if response.status_code == 400:
+        return dict.fromkeys((*EMOTIONS, "dominant_emotion"))
+
     response_json = json.loads(response.text)
     emotion_scores = response_json["emotionPredictions"][0]["emotion"]
 
